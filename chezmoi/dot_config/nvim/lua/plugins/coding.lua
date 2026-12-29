@@ -52,7 +52,7 @@ return {
   },
   {
     "rachartier/tiny-inline-diagnostic.nvim",
-    event = "VeryLazy",
+    lazy = false,
     priority = 1000,
     init = function()
       local severity = vim.diagnostic.severity
