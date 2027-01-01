@@ -1,19 +1,13 @@
-# ---------- General ----------
 bindkey -v
-# cf. https://unicornee.ai/articles/gnu-coreutils-macos/
-export PATH="/opt/homebrew/bin:$PATH"
-export PATH="$(brew --prefix coreutils)/libexec/gnubin:/opt/homebrew/bin:$PATH"
-
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
 
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 
 # ---------- history ----------
-source <(fzf --zsh)
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 setopt HIST_IGNORE_ALL_DUPS
 setopt SHARE_HISTORY
 setopt HIST_NO_STORE
@@ -37,8 +31,3 @@ zsh_source_dir() {
 test -r "~/.dir_colors" && eval $(dircolors ~/.dir_colors)
 alias ls='ls --color=auto'
 
-# ---------- Plugins and others ----------
-# Some plugins, user-defined setup may install completion definitions, so re-initialize compinit.
-autoload -U compinit && compinit
-
-eval "$(sheldon source)"

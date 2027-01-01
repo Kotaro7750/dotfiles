@@ -1,14 +1,11 @@
 [user]
-	name = {{ .git.user }}
-	email = {{ .git.email }}
+  name = {{ .git.user | quote }}
+  email = {{ .git.email | quote }}
 
 [core]
+  editor = {{ get .git "editor" | default "nvim" | quote }}
   filemode = false
   symlinks = true
-  editor = nvim
-
-[include]
-  path = ~/.gitconfig_dir/local.gitconfig
 
 [alias]
   tree = log --graph --pretty=format:'%x09%C(auto) %h %Cgreen %ar %Creset%x09by"%C(cyan ul)%an%Creset" %x09%C(auto)%s %d'
@@ -18,3 +15,7 @@
 
 [init]
   defaultBranch = main
+
+
+[include]
+  path = ~/.gitconfig_dir/local.gitconfig

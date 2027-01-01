@@ -5,7 +5,8 @@ on:
     branches:
       - master
     paths:
-      - 'chezmoi/**'
+      - 'config/**'
+      - 'tool/**'
       - 'chezmoi.example.yaml'
       - '.github/workflows/init-test.yml'
   workflow_dispatch:
@@ -47,7 +48,7 @@ jobs:
       - name: Apply dotfiles
         run: |
           HOME="$TEST_HOME" chezmoi \
-            --source "$GITHUB_WORKSPACE/chezmoi" \
+            --source "$GITHUB_WORKSPACE/config" \
             --destination "$TEST_HOME" \
             -c "$GITHUB_WORKSPACE/chezmoi.example.yaml" \
             --override-data '{"profile":"${{ matrix.profile }}"}' \
@@ -63,7 +64,7 @@ jobs:
       - name: Verify installation
         run: |
           HOME="$TEST_HOME" chezmoi \
-            --source "$GITHUB_WORKSPACE/chezmoi" \
+            --source "$GITHUB_WORKSPACE/config" \
             --destination "$TEST_HOME" \
             -c "$GITHUB_WORKSPACE/chezmoi.example.yaml" \
             --override-data '{"profile":"${{ matrix.profile }}"}' \
@@ -71,7 +72,7 @@ jobs:
             apply
 
           HOME="$TEST_HOME" chezmoi \
-            --source "$GITHUB_WORKSPACE/chezmoi" \
+            --source "$GITHUB_WORKSPACE/config" \
             --destination "$TEST_HOME" \
             -c "$GITHUB_WORKSPACE/chezmoi.example.yaml" \
             --override-data '{"profile":"${{ matrix.profile }}"}' \

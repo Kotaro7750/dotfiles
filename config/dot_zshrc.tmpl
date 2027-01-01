@@ -1,0 +1,15 @@
+# ---------- General ----------
+# cf. https://unicornee.ai/articles/gnu-coreutils-macos/
+export PATH="/opt/homebrew/bin:$PATH"
+export PATH="$(brew --prefix coreutils)/libexec/gnubin:/opt/homebrew/bin:$PATH"
+
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
+
+{{ template "zshrc" . }}
+# ---------- Plugins and others ----------
+# Some plugins, user-defined setup may install completion definitions, so re-initialize compinit.
+autoload -U compinit && compinit
+
+eval "$(sheldon source)"
